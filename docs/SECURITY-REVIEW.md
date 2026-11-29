@@ -12,7 +12,7 @@ No exposed credential or confirmed exploitable vulnerability was identified with
 
 This public candidate serves fixed fictional JSON/audio and browser verification code. It has no runtime backend or provider adapter. The browser checker is not a trusted publisher signature or factual verification service.
 
-The viewer fetches its fixed same-origin JSON and MP3 assets. RSS export uses a local object URL. There is no arbitrary URL fetcher, visitor upload, paid model/TTS call, account service or analytics implementation.
+The podcast fetches its fixed same-origin JSON and MP3 assets, then uses a local object URL for assembled WAV playback and export. There is no arbitrary URL fetcher, visitor upload, paid model/TTS call, account service or analytics implementation.
 
 ## Coverage and limitations
 
@@ -29,3 +29,7 @@ The verifier now rejects malformed/missing numeric identity fields and invalid s
 ## Product showcase extension — 2026-11-29
 
 Reviewed the new static catalog, same-origin audio loader, PCM encoder and safe-text transcript/source rendering. MP3 byte counts/hashes are checked before decoding; a tampered MP3 is refused in browser acceptance. Selection and assembly make no external inference or analytics call. The generated narration assets contain fictional scripts and a stock synthetic voice; model weights and private feeds are excluded. Browser acceptance checks desktop/mobile playback, source exclusions, export and empty selections. Source/history secret scans are rerun before release. This scoped review does not establish absence of every vulnerability.
+
+## Single-page cleanup — 2026-11-29
+
+Removed the separate evidence UI, its scripts/styles, its obsolete Flite audio and its RSS export. Historical source regression fixtures now live under tests/fixtures, outside the hosted output. The current podcast retains safe-text source inspection and the shared verifier. Both former evidence URL forms redirect to the podcast; no new backend or external request is added.

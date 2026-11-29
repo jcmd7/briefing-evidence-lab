@@ -7,7 +7,7 @@ import {
   validateChapter,
   attributedSpeaker,
 } from "../web/evaluation.js";
-const data = JSON.parse(await readFile("web/data/demo.json", "utf8"));
+const data = JSON.parse(await readFile("tests/fixtures/evidence-profiles.json", "utf8"));
 test("both fixture profiles independently reproduce all eight expected outcomes", async () => {
   for (const profile of data.profiles) {
     const rows = await evaluateProfile(profile);

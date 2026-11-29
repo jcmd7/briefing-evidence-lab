@@ -146,10 +146,6 @@
           "current": true
         }
       ],
-      "audio": "audio/engineering.mp3",
-      "audio_seconds": 40.428,
-      "audio_sha256": "881bbac53b1dd1c510117b0418a21b8a2365ab3486d9b2ee658c418240814bf9",
-      "audio_size_bytes": 485612,
       "historical_episode_id": 1,
       "historical_claim_ids": [
         1,
@@ -307,10 +303,6 @@
           "current": true
         }
       ],
-      "audio": "audio/solutions.mp3",
-      "audio_seconds": 41.292,
-      "audio_sha256": "35124cf4045818f4d04aa786dfd504fe011606b4d69115093e7800778ce84b97",
-      "audio_size_bytes": 495980,
       "historical_episode_id": 1,
       "historical_claim_ids": [
         2,

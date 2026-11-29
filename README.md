@@ -1,7 +1,7 @@
 # Personal Podcast Showcase
 
 [![Checks](https://github.com/jcmd7/briefing-evidence-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jcmd7/briefing-evidence-lab/actions/workflows/ci.yml)
-**[Listen to the live demo](https://briefing-evidence-lab.vercel.app/)** · [Inspect the evidence lab](https://briefing-evidence-lab.vercel.app/evidence-lab.html)
+**[Listen to the live demo](https://briefing-evidence-lab.vercel.app/)**
 
 Choose interests and sources, assemble a personalized audio episode, and listen with chapters, a transcript and inspectable source notes. Change the lead topic or exclude a source to hear a different selection and order.
 
@@ -22,7 +22,7 @@ The six stories and three publications are fictional. Narration is prerecorded w
 - SHA-256 checks before decoding narration; actual PCM assembly and chapter offsets from decoded audio.
 - A single native player, chapter seeking, transcript and downloadable episode.
 - Source revision identity, snapshot hashing and exact Unicode quotation offsets.
-- A separate evidence lab with corrections, adversarial quote checks and executable fixture evaluation.
+- Regression fixtures for source corrections, adversarial quotations and attribution checks.
 
 **Stack:** JavaScript ES modules, Web Audio, Web Crypto, HTML/CSS, Node tests and Playwright. Runtime assets are static and same-origin; no external scripts, fonts or analytics.
 
