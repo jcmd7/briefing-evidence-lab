@@ -5,221 +5,177 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Explore a source-linked briefing: listen, inspect exact evidence, and compare original and corrected source revisions."
+      content="Choose your interests and sources, assemble a personal podcast, then listen and inspect its sources. A fictional, offline portfolio showcase by JD Levine."
     />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self' blob:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
-    />
-    <title>Briefing Evidence Lab</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a423d'/%3E%3Cpath d='M18 25v14m9-23v32m10-38v44m9-29v14' stroke='%23e7d9a6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="app.js"></script>
+    <title>Personal Podcast Showcase · JD Levine</title>
+    <link rel="stylesheet" href="/podcast.css" />
+    <script type="module" src="/podcast.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#briefing">Skip to briefing</a>
-    <header class="topbar">
-      <a class="brand" href="#"
-        ><span class="brand-icon" aria-hidden="true">▥</span>briefing evidence
-        lab<span class="brand-dot">.</span></a
-      >
-      <nav aria-label="Main">
-        <a href="#briefing">The briefing</a
-        ><a href="#revisions">Source history</a
-        ><a href="#evaluation">The checks</a>
+    <header class="top">
+      <a class="brand" href="/">◉ <span>PERSONAL PODCAST</span></a>
+      <nav aria-label="Project links">
+        <a href="/evidence-lab.html">Evidence lab →</a
+        ><a href="https://github.com/jcmd7/briefing-evidence-lab">GitHub →</a>
       </nav>
-      <span class="edition">EVIDENCE LAB / 01</span>
     </header>
     <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <p class="eyebrow">
-            <span class="live-dot"></span> SMALL BRIEFING. VISIBLE EVIDENCE.
-          </p>
-          <h1 id="hero-title">A briefing you<br />can trace.</h1>
-          <p class="hero-copy">
-            Listen to the story. Follow a claim to its exact source. See what
-            changes when the source does.
-          </p>
-          <p class="mode-note">
-            <strong>Fictional sources.</strong> Generated offline with local
-            speech. No model runs or paid API calls when you visit.
-          </p>
-        </div>
-        <div class="hero-aside">
-          <div class="orbit" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span
-            ><span></span><span></span><span></span><span></span>
-          </div>
-          <p>Signal, with a paper trail.</p>
-          <div class="process-strip">
-            <span>01 / SOURCE</span><span>02 / CLAIM</span
-            ><span>03 / BRIEFING</span>
-          </div>
-        </div>
+      <section class="intro">
+        <p class="eyebrow">A PERSONAL PODCAST SHOWCASE BY JD LEVINE</p>
+        <h1>Your interests.<br />Your next listen.</h1>
+        <p class="lede">
+          Turn a few interests into a focused audio briefing.<br />Choose what
+          matters, assemble an episode, and press play.
+        </p>
+        <p class="disclosure">
+          <span class="dot"></span> Interactive local demo · fictional stories ·
+          prerecorded AI narration
+        </p>
       </section>
-      <div id="load-error" role="alert" hidden></div>
-      <section class="workspace" id="briefing" aria-labelledby="briefing-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">YOUR LISTENING DESK</p>
-            <h2 id="briefing-title">
-              Two perspectives. The same evidence rules.
-            </h2>
+      <div class="studio">
+        <form id="preferences" class="preferences card">
+          <div class="section-label">
+            <span>01 / MAKE IT YOURS</span><span>LOCAL ASSEMBLY</span>
           </div>
-          <span class="small-label">SYNTHETIC FIXTURE / 21 NOV 2026</span>
-        </div>
-        <div
-          id="profiles"
-          class="profiles"
-          role="group"
-          aria-label="Choose a briefing focus"
-        ></div>
-        <div
-          id="pipeline"
-          class="pipeline"
-          aria-label="Completed fixture pipeline"
-        ></div>
-        <div class="workspace-grid">
-          <div>
-            <section class="audio-card" aria-label="Briefing audio">
-              <div class="audio-heading">
-                <span class="eyebrow">PRESS PLAY</span
-                ><span id="audio-duration"></span>
-              </div>
-              <h3 id="audio-title">Loading the example briefing…</h3>
-              <p>Local synthetic voice · rendered once from the cited script</p>
-              <audio
-                id="audio"
-                controls
-                preload="metadata"
-                aria-label="Play the selected briefing"
-              ></audio>
-              <div class="audio-footer">
-                <span>No account. No generation wait.</span
-                ><button id="download-feed" class="text-button" disabled>
-                  Download public RSS ↗
-                </button>
-              </div>
-            </section>
-            <div id="chapters" class="chapters"></div>
-          </div>
-          <aside
-            class="evidence-card"
-            id="evidence"
-            aria-labelledby="evidence-heading"
+          <h2>Set your listening brief</h2>
+          <fieldset>
+            <legend>Your interests</legend>
+            <div class="chips">
+              <label
+                ><input type="checkbox" name="topic" value="ai" checked /><span
+                  >Applied AI</span
+                ></label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="topic"
+                  value="engineering"
+                  checked
+                /><span>Engineering</span></label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="topic"
+                  value="operations"
+                  checked
+                /><span>Operations</span></label
+              >
+            </div>
+          </fieldset>
+          <label class="field"
+            >Lead with<select id="lead" name="lead">
+              <option value="ai">Applied AI</option>
+              <option value="engineering">Engineering</option>
+              <option value="operations">Operations</option>
+            </select></label
           >
-            <div class="evidence-top">
-              <p class="eyebrow">FOLLOW THE EVIDENCE</p>
-              <span id="revision-badge" class="badge">SOURCE SNAPSHOT</span>
+          <fieldset>
+            <legend>Episode length</legend>
+            <div class="chips">
+              <label
+                ><input type="radio" name="length" value="quick" checked /><span
+                  >Quick · up to 2 stories</span
+                ></label
+              ><label
+                ><input type="radio" name="length" value="standard" /><span
+                  >Standard · up to 4</span
+                ></label
+              >
             </div>
-            <h3 id="evidence-heading">Inspect a cited statement</h3>
-            <p id="source-title" class="muted"></p>
-            <blockquote id="candidate"></blockquote>
-            <div class="evidence-actions">
-              <button class="button primary" id="check-evidence" disabled>
-                Check this evidence</button
-              ><button class="button secondary" id="tamper" disabled>
-                Try an incorrect quote
-              </button>
+          </fieldset>
+          <fieldset>
+            <legend>Sources <small>Fictional editorial notes</small></legend>
+            <div id="source-choices" class="source-choices"></div>
+          </fieldset>
+          <p id="selection-preview" class="muted"></p>
+          <button class="primary" id="assemble" type="submit">
+            Assemble my episode <span>→</span>
+          </button>
+          <p class="hint">
+            Preferences filter and order real audio chapters. Nothing leaves
+            this browser. No live news or live generation.
+          </p>
+        </form>
+        <section class="episode card" aria-label="Your episode">
+          <div class="section-label">
+            <span>02 / PRESS PLAY</span
+            ><span id="episode-tag">YOUR LISTENING ROOM</span>
+          </div>
+          <div class="cover" aria-hidden="true">
+            <div class="rings">
+              <b>YOUR<br />PERSONAL<br />BRIEFING.</b>
             </div>
-            <p id="check-result" role="status" class="check-result">
-              Select a statement from the briefing.
-            </p>
-            <details open>
-              <summary>Exact source context</summary>
-              <div id="source-context" class="source-context"></div>
-            </details>
-            <dl id="source-details" class="source-details"></dl>
-            <p class="fine-print">
-              A matching quote proves traceability, not truth or semantic
-              accuracy. Claims and interpretations still need review.
-            </p>
-          </aside>
-        </div>
-      </section>
-      <section
-        class="revision-section"
-        id="revisions"
-        aria-labelledby="revision-title"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">WHEN THE SOURCE CHANGES</p>
-            <h2 id="revision-title">
-              A correction shouldn’t erase the record.
-            </h2>
+            <span>IDEAS WORTH YOUR TIME / VOL. 01</span>
           </div>
-          <span class="badge">IMMUTABLE SNAPSHOTS</span>
+          <div class="episode-heading">
+            <div>
+              <p class="eyebrow">CURATED BY YOUR CHOICES</p>
+              <h2 id="episode-title">A briefing built around you</h2>
+            </div>
+            <span id="episode-duration" class="duration">—</span>
+          </div>
+          <p id="episode-summary" class="muted">
+            Start with the brief on the left. Your assembled episode will appear
+            here.
+          </p>
+          <audio
+            id="player"
+            controls
+            preload="metadata"
+            aria-label="Personal podcast episode"
+          ></audio>
+          <p id="assembly-status" role="status">
+            Choose a brief and assemble your first episode.
+          </p>
+          <a
+            id="download"
+            class="text-link"
+            hidden
+            download="personal-briefing.wav"
+            >Download this episode ↓</a
+          >
+          <div class="section-label chapter-label">
+            <span>CHAPTERS</span><span>CLICK TO JUMP</span>
+          </div>
+          <ol id="chapter-list" class="chapter-list"></ol>
+        </section>
+      </div>
+      <section class="reading card">
+        <div class="section-label">
+          <span>03 / GO A LITTLE DEEPER</span><span>TRANSCRIPT & SOURCES</span>
         </div>
-        <p class="section-copy">
-          The fictional publisher corrected a duplicate count. The older claim
-          keeps its original context; new extraction uses the corrected passage.
-          Preserving a claim does not endorse it.
+        <details id="transcript-panel">
+          <summary>Read the episode transcript</summary>
+          <div id="transcript"><p>Assemble an episode to read along.</p></div>
+        </details>
+        <details id="sources-panel">
+          <summary>Inspect sources</summary>
+          <p class="muted">
+            These notes are fictional fixtures. A matching quotation and
+            snapshot hash establish internal traceability, not factual accuracy
+            or publisher authenticity.
+          </p>
+          <div id="source-inspector"></div>
+        </details>
+      </section>
+      <section class="how">
+        <div>
+          <p class="eyebrow">WHAT THIS DEMONSTRATES</p>
+          <h2>Personalization you can hear.</h2>
+        </div>
+        <p>
+          Interest and source filters determine the story set. Your lead topic
+          changes the order. The browser joins prerecorded chapters into one
+          playable, downloadable episode. Open the evidence lab to examine
+          revision handling and adversarial quotation checks.
         </p>
-        <div id="revision-cards" class="revision-grid"></div>
-      </section>
-      <section
-        class="evaluation-section"
-        id="evaluation"
-        aria-labelledby="evaluation-title"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">SMALL, INSPECTABLE REGRESSION SET</p>
-            <h2 id="evaluation-title">Show the failures, too.</h2>
-          </div>
-          <span id="evaluation-count" class="badge"></span>
-        </div>
-        <p class="section-copy">
-          These deterministic cases run in your browser using the public
-          verifier. They check exact evidence, revision boundaries, numeric
-          membership, and conservative attribution. They do not establish
-          factual accuracy or semantic support. The same cases run locally and
-          in CI.
-        </p>
-        <div id="evaluation-rows" class="evaluation-rows"></div>
-      </section>
-      <section class="architecture">
-        <p class="eyebrow">UNDER THE HOOD</p>
-        <h2>Inspect the evidence, in your browser.</h2>
-        <div class="architecture-grid">
-          <div>
-            <h3>Fictional briefing artifacts</h3>
-            <p>
-              Two offline-rendered audio examples and versioned source
-              snapshots. The generation backend is outside this public viewer.
-            </p>
-          </div>
-          <div>
-            <h3>A static reading room</h3>
-            <p>
-              The browser loads approved fixture artifacts. It verifies hashes
-              and quote offsets locally, and exports a public example RSS feed.
-            </p>
-          </div>
-          <div>
-            <h3>Explicit limits</h3>
-            <p>
-              Matching a hash and quotation checks structural traceability. It
-              does not verify truth, publisher identity or semantic support.
-            </p>
-          </div>
-        </div>
       </section>
     </main>
     <footer>
-      <a class="brand" href="#">briefing evidence lab.</a>
-      <a href="https://github.com/jcmd7/briefing-evidence-lab"
-        >View source on GitHub</a
+      <span>Built by JD Levine · with Codex assistance</span
+      ><a href="https://github.com/jcmd7/briefing-evidence-lab#readme"
+        >Implementation & limitations →</a
       >
-      <p>
-        Fictional demo data. No personal feeds, private history, accounts, or
-        tracking. Everything you can listen to here is intentionally public.
-      </p>
     </footer>
   </body>
 </html>

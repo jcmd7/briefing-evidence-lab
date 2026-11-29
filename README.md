@@ -1,29 +1,30 @@
-# Briefing Evidence Lab
+# Personal Podcast Showcase
 
 [![Checks](https://github.com/jcmd7/briefing-evidence-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jcmd7/briefing-evidence-lab/actions/workflows/ci.yml)
-**[Try the live demo](https://briefing-evidence-lab.vercel.app/)** · [Verification contracts](docs/ENGINEERING.md)
+**[Listen to the live demo](https://briefing-evidence-lab.vercel.app/)** · [Inspect the evidence lab](https://briefing-evidence-lab.vercel.app/evidence-lab.html)
 
-Follow an audio briefing back to its exact source evidence. Inspect a quotation, reject a changed quote, and compare the original source with a correction while retaining both revisions.
+Choose interests and sources, assemble a personalized audio episode, and listen with chapters, a transcript and inspectable source notes. Change the lead topic or exclude a source to hear a different selection and order.
 
-![A fictional briefing beside its source evidence](docs/screenshots/evidence-lab.png)
+![A personalized episode with listening preferences and chapters](docs/screenshots/personal-podcast.png)
 
 ## Try it in a minute
 
-1. Play **Product & engineering** and open **Inspect source** on a chapter.
-2. Select **Try an incorrect quote**, then restore it.
-3. Compare earlier and corrected evidence: the fictional count changes from 120 to 90.
-4. Switch to **Operations & solutions**, or download the public example RSS XML.
+1. Choose **Applied AI**, **Engineering** or **Operations**, and select your sources.
+2. Select **Assemble my episode**, then press play or jump to a chapter.
+3. Change **Lead with** and choose **Standard**; assemble again to compare the actual chapters.
+4. Read the transcript, inspect sources, or download the assembled WAV.
 
-Audio is generated offline. Sources, profiles and results are fictional. No account, key or visitor-triggered model/TTS call is required.
+The six stories and three publications are fictional. Narration is prerecorded with a stock Kokoro voice. Selection, ordering, audio assembly and export run locally; no account, API key, live model call or paid generation is required. This public showcase demonstrates the listening and personalization experience; the private podcast generation backend is excluded.
 
 ## Engineering demonstrated
 
-- Source/item identity, SHA-256 snapshot checks, and exact Unicode quotation offsets.
-- Distinct historical/current evidence and conservative attribution rules.
-- Eight executable fixture cases per profile, shared between Node and the browser.
-- Native audio, safe text rendering, asynchronous inspector updates and escaped RSS export.
+- Deterministic interest/source filtering and diverse topic ordering, with no hidden fallback for empty selections.
+- SHA-256 checks before decoding narration; actual PCM assembly and chapter offsets from decoded audio.
+- A single native player, chapter seeking, transcript and downloadable episode.
+- Source revision identity, snapshot hashing and exact Unicode quotation offsets.
+- A separate evidence lab with corrections, adversarial quote checks and executable fixture evaluation.
 
-**Stack:** JavaScript ES modules, Web Crypto, HTML/CSS, native audio and Playwright. The public app is a static viewer; the private generation backend is excluded.
+**Stack:** JavaScript ES modules, Web Audio, Web Crypto, HTML/CSS, Node tests and Playwright. Runtime assets are static and same-origin; no external scripts, fonts or analytics.
 
 ## Run and verify
 
@@ -38,14 +39,12 @@ npm run test:browser
 python -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
-Open [localhost:8080](http://localhost:8080). Web Crypto requires HTTPS or localhost. Fixture checks include wrong quotes, changed snapshots, unknown claims, current/archive boundaries, numeric membership and unsupported speaker attribution. Browser acceptance also verifies actual audio and RSS delivery.
+Open [localhost:8080](http://localhost:8080). HTTPS or localhost is needed for Web Crypto. Tests cover selection changes, empty/source exclusions, PCM encoding, real playback and seeking, export, audio tampering and evidence checks on desktop and mobile. The narration manifest records scripts, durations, byte sizes and hashes. See [narration provenance and offline reproduction](docs/NARRATION.md).
 
-## Decisions and limits
+## Decisions and scope
 
-Source context and revisions are visible so users can inspect a statement rather than rely on a badge. A matching hash/quotation establishes structural traceability. Numeric membership does not establish meaning: even reversed numbers can pass that limited check. These boundaries and examples are in the [decision record](docs/DECISIONS.md).
+Prerecorded chapter assembly makes audible personalization inspectable without exposing private feeds or funding unrestricted generation. It does not demonstrate live retrieval, summarization, narration inference or a dynamically hosted podcast subscription. A matching quotation/hash establishes internal fixture traceability, not factual truth or publisher authenticity. Numeric membership is not semantic evaluation.
 
-The page's fixture table now runs the public verification code on demand; no stored pass flags determine its result. These synthetic cases do not measure model quality or factual accuracy. The site operator controls both the data and checker, so hashes are not publisher signatures.
+Maintained by JD Levine. Implementation, fictional fixtures, tests and documentation were developed with Codex assistance. Private source, original private history and operating data are excluded.
 
-Maintained by JD Levine. Implementation, tests and documentation were developed with Codex assistance. Private feeds, operational data and original private project history are excluded.
-
-[Engineering notes](docs/ENGINEERING.md) · [Security guidance](SECURITY.md) · [Dated security review](docs/SECURITY-REVIEW.md) · [Portfolio evaluation terms](LICENSE)
+[Engineering](docs/ENGINEERING.md) · [Decisions](docs/DECISIONS.md) · [Security](SECURITY.md) · [Dated review](docs/SECURITY-REVIEW.md) · [Portfolio evaluation terms](LICENSE)

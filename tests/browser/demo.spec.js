@@ -7,7 +7,7 @@ test("browser verification matches Python Unicode offsets and rejects a wrong it
   const claim = JSON.parse(
     await readFile("tests/fixtures/unicode-evidence.json", "utf8"),
   );
-  await page.goto("/");
+  await page.goto("/evidence-lab.html");
   const result = await page.evaluate(async (claim) => {
     const { verifyEvidence } = await import("/app.js");
     return [
@@ -29,7 +29,7 @@ test("profiles, real audio, evidence checks, revisions and RSS work without exte
     if (new URL(request.url()).hostname !== "127.0.0.1")
       external.push(request.url());
   });
-  await page.goto("/");
+  await page.goto("/evidence-lab.html");
   await expect(page.locator("#check-result")).toHaveAttribute(
     "data-valid",
     "true",
@@ -126,7 +126,7 @@ test("changed snapshots are held and source markup is rendered as text", async (
       claim.source.body += '<img src=x onerror="window.injected=true">';
     await route.fulfill({ json: data });
   });
-  await page.goto("/");
+  await page.goto("/evidence-lab.html");
   await expect(page.locator("#check-result")).toContainText(
     "does not match its recorded hash",
   );
