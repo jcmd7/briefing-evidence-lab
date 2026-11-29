@@ -25,3 +25,7 @@ Repeat [the release checks](../SECURITY.md) after code, dependency, configuratio
 ## Public verifier follow-up
 
 The verifier now rejects malformed/missing numeric identity fields and invalid source-field shapes before checking hashes. A DOM-free module is shared with Node tests. Eight fresh deterministic cases replace stored fixture pass flags; an explicit reversed-number counterexample documents the difference between token membership and semantic correctness. No network import, provider endpoint or new credential requirement is introduced.
+
+## Product showcase extension — 2026-11-29
+
+Reviewed the new static catalog, same-origin audio loader, PCM encoder and safe-text transcript/source rendering. MP3 byte counts/hashes are checked before decoding; a tampered MP3 is refused in browser acceptance. Selection and assembly make no external inference or analytics call. The generated narration assets contain fictional scripts and a stock synthetic voice; model weights and private feeds are excluded. Browser acceptance checks desktop/mobile playback, source exclusions, export and empty selections. Source/history secret scans are rerun before release. This scoped review does not establish absence of every vulnerability.

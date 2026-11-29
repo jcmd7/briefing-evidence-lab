@@ -806,3 +806,5 @@ footer > a:last-child {
     scroll-behavior: auto;
   }
 }
+
+.showcase-return { max-width: 1200px; margin: 20px auto; padding: 0 24px; font-size: .8rem; }

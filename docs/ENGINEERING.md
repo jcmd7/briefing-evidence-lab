@@ -37,3 +37,11 @@ Useful extensions are browser-engine/device acceptance, a versioned fixture sche
 `npm run check:fixtures` executes the eight cases for both profiles and checks audio size/SHA-256. `web/data/demo.json` carries the fictional source/audio artifacts, not stored pass flags. `web/evidence.js` is independent of DOM initialization and can be imported by Node or the browser. `web/app.js` retains its verifier re-export for existing consumers.
 
 The public chapter validator requires unambiguous known claims, valid structural evidence, current-only claims when requested, and narration numeric tokens drawn from those claims. It does not validate number order, units, causal meaning or semantic entailment. The attribution rule accepts only an exact supported byline match; name mentions remain unknown. No live extraction or model call is added.
+
+## Product showcase layer (2026-11-29)
+
+The root is now the Personal Podcast Showcase. `selection.js` filters the independently written six-story catalog by interests and sources, then ranks chapters in a stable topic round-robin with the selected lead first. Quick chooses at most two stories, standard at most four. Empty matches do not silently restore excluded content.
+
+`podcast.js` verifies MP3 byte count and SHA-256 before decoding all selected chapters in one 24 kHz AudioContext. It joins actual mono samples into a PCM WAV, derives chapter timestamps from decoded durations, and installs one player/download URL. Superseded URLs are revoked and assembly cannot overlap. Changed preferences are explicitly marked until the visitor assembles again. Transcript/source DOM uses textContent. An error leaves the previous playable episode available.
+
+The hosted `/evidence-lab.html` retains the original verifier, fixtures, revisions and example RSS export. Its basic Flite audio is separate from the product's Kokoro narration. The assembled downloadable WAV is not a publicly hosted subscription feed. See [narration provenance](NARRATION.md).

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "dispatch",
+      "name": "Product Dispatch",
+      "description": "Fictional product and AI field notes"
+    },
+    {
+      "id": "build",
+      "name": "Build Journal",
+      "description": "Fictional engineering case notes"
+    },
+    {
+      "id": "ops",
+      "name": "Operations Weekly",
+      "description": "Fictional service and workflow notes"
+    }
+  ],
+  "stories": [
+    {
+      "id": "ai-retrieval",
+      "topic": "ai",
+      "sourceId": "dispatch",
+      "title": "Better answers start with better retrieval",
+      "narration": "First up, a retrieval lesson from Cedar. The team was getting fluent answers that missed the useful part of its support documents. Instead of changing the model, it split long documents into smaller, titled sections and kept a source link beside each answer. The takeaway: before reaching for a bigger model, inspect what context your system actually retrieves. A convincing sentence is only useful when it answers the question you asked.",
+      "claim": {
+        "item_id": 1,
+        "source_revision_id": 1,
+        "evidence_offset": 0,
+        "evidence_anchor": "The fictional Cedar team split long support documents into smaller, titled sections and added source links to each answer.",
+        "source": {
+          "id": 1,
+          "item_id": 1,
+          "content_hash": "f5b9ec62596cfbfc6985a9f9ff06b867a16bf5743752562e0140763ddebf3f2b",
+          "title": "Better answers start with better retrieval",
+          "url": "https://dispatch.example/stories/ai-retrieval",
+          "published_at": "2026-11-01",
+          "body": "The fictional Cedar team split long support documents into smaller, titled sections and added source links to each answer.",
+          "coverage": "complete fictional note",
+          "locator_kind": "exact quotation",
+          "transcript_url": "",
+          "enclosure_url": "",
+          "authors": "Fictional editorial team"
+        }
+      },
+      "audio": "audio/podcast/ai-retrieval.mp3",
+      "seconds": 25.472,
+      "bytes": 306764,
+      "sha256": "b7036add1ba348fb88962d4377246cbcf91c86ebbd065fb39615aeb33117eceb"
+    },
+    {
+      "id": "ai-evaluation",
+      "topic": "ai",
+      "sourceId": "build",
+      "title": "Test the answer, not just the happy path",
+      "narration": "Next, Harbor changed how it tested an assistant. Its first examples were all questions the system could answer. The team then added outdated documents and questions with no supporting evidence. Those cases required an explicit abstention. That changed the definition of success: sometimes the best answer was to say there was not enough information. For your own project, keep a small set of difficult examples beside the happy path, and rerun both when the retrieval or prompt changes.",
+      "claim": {
+        "item_id": 2,
+        "source_revision_id": 2,
+        "evidence_offset": 0,
+        "evidence_anchor": "The fictional Harbor team added outdated documents and unanswerable questions to its evaluation set, requiring an explicit abstention for missing evidence.",
+        "source": {
+          "id": 2,
+          "item_id": 2,
+          "content_hash": "ac69c4444929626134a7059a4b19c152f0425e59edcdcbd161d5c4b89cf8a0d4",
+          "title": "Test the answer, not just the happy path",
+          "url": "https://build.example/stories/ai-evaluation",
+          "published_at": "2026-11-01",
+          "body": "The fictional Harbor team added outdated documents and unanswerable questions to its evaluation set, requiring an explicit abstention for missing evidence.",
+          "coverage": "complete fictional note",
+          "locator_kind": "exact quotation",
+          "transcript_url": "",
+          "enclosure_url": "",
+          "authors": "Fictional editorial team"
+        }
+      },
+      "audio": "audio/podcast/ai-evaluation.mp3",
+      "seconds": 28.906666666666666,
+      "bytes": 347948,
+      "sha256": "bf3be3cbe13b7feaaef8a8cc5c600e8da4538ac73f53455025351f48ff6ed93c"
+    },
+    {
+      "id": "eng-release",
+      "topic": "engineering",
+      "sourceId": "build",
+      "title": "A smaller release makes failures easier to locate",
+      "narration": "Turning to engineering, Linden had a release that changed its database and its interface together. When a problem appeared, the team had two places to investigate at once. For the next release, it separated the migration from the interface change and checked that the old application still worked against the new schema. The lesson is practical: make the release small enough that you can explain what changed, observe its effect, and recover without guessing.",
+      "claim": {
+        "item_id": 3,
+        "source_revision_id": 3,
+        "evidence_offset": 0,
+        "evidence_anchor": "The fictional Linden team separated a database migration from a user-interface release and checked backward compatibility before deployment.",
+        "source": {
+          "id": 3,
+          "item_id": 3,
+          "content_hash": "37494972b8072a8029eb4b3b4851cb2a0880e17eac06212962f4fe4833d8df98",
+          "title": "A smaller release makes failures easier to locate",
+          "url": "https://build.example/stories/eng-release",
+          "published_at": "2026-11-01",
+          "body": "The fictional Linden team separated a database migration from a user-interface release and checked backward compatibility before deployment.",
+          "coverage": "complete fictional note",
+          "locator_kind": "exact quotation",
+          "transcript_url": "",
+          "enclosure_url": "",
+          "authors": "Fictional editorial team"
+        }
+      },
+      "audio": "audio/podcast/eng-release.mp3",
+      "seconds": 25.386666666666667,
+      "bytes": 305612,
+      "sha256": "e94a06e6520db7941c58aa37909a681ba8c1a64eb89509cb3b004409a21e2f82"
+    },
+    {
+      "id": "eng-retries",
+      "topic": "engineering",
+      "sourceId": "dispatch",
+      "title": "A timeout is a question, not a failure verdict",
+      "narration": "Here is a failure worth designing for. Juniper sent a ticket request, then lost the response. The provider might already have created the ticket, so repeating the request could create a duplicate. The team stored a request identity before contacting the provider and used that identity to look for an existing receipt. The takeaway: when a response disappears, separate what you know from what you assume. Recovery should first discover the outcome, then decide whether another action is safe.",
+      "claim": {
+        "item_id": 4,
+        "source_revision_id": 4,
+        "evidence_offset": 0,
+        "evidence_anchor": "The fictional Juniper team stored a request identity before contacting its ticket provider and searched for an existing receipt after a timeout.",
+        "source": {
+          "id": 4,
+          "item_id": 4,
+          "content_hash": "cc804307d95309b9498986917f73c7ba86188267a3fcd0538b99e338d860809b",
+          "title": "A timeout is a question, not a failure verdict",
+          "url": "https://dispatch.example/stories/eng-retries",
+          "published_at": "2026-11-01",
+          "body": "The fictional Juniper team stored a request identity before contacting its ticket provider and searched for an existing receipt after a timeout.",
+          "coverage": "complete fictional note",
+          "locator_kind": "exact quotation",
+          "transcript_url": "",
+          "enclosure_url": "",
+          "authors": "Fictional editorial team"
+        }
+      },
+      "audio": "audio/podcast/eng-retries.mp3",
+      "seconds": 27.84,
+      "bytes": 334988,
+      "sha256": "7762995df1e63da327a18365327fcdfbb3d219d4d07c7a875d355a30940a3b9d"
+    },
+    {
+      "id": "ops-handoff",
+      "topic": "operations",
+      "sourceId": "ops",
+      "title": "Give the next person enough context to act",
+      "narration": "For operations, Maple focused on the handoff between automation and a person. Its review screen originally asked for approval without showing why an action had been proposed. The team added the incoming request, the relevant policy excerpt, and a short proposed next action. Reviewers could then make a decision with the same context the workflow had used. The takeaway: a human approval step needs a useful decision surface. Asking someone to click approve is not the same as giving them enough information to judge.",
+      "claim": {
+        "item_id": 5,
+        "source_revision_id": 5,
+        "evidence_offset": 0,
+        "evidence_anchor": "The fictional Maple service team included the customer request, a relevant policy excerpt, and a proposed next action in each review handoff.",
+        "source": {
+          "id": 5,
+          "item_id": 5,
+          "content_hash": "10a0cde861ec1f7b22c78fef67e544d749dcb7f37c30fe683cdd0d04750fdd0e",
+          "title": "Give the next person enough context to act",
+          "url": "https://ops.example/stories/ops-handoff",
+          "published_at": "2026-11-01",
+          "body": "The fictional Maple service team included the customer request, a relevant policy excerpt, and a proposed next action in each review handoff.",
+          "coverage": "complete fictional note",
+          "locator_kind": "exact quotation",
+          "transcript_url": "",
+          "enclosure_url": "",
+          "authors": "Fictional editorial team"
+        }
+      },
+      "audio": "audio/podcast/ops-handoff.mp3",
+      "seconds": 30.378666666666668,
+      "bytes": 365516,
+      "sha256": "9005468c6080207a554a1642e6033dad9119eae86b6c27c5d03a529c8b1774b6"
+    },
+    {
+      "id": "ops-observability",
+      "topic": "operations",
+      "sourceId": "build",
+      "title": "Measure waiting before adding automation",
+      "narration": "Finally, Birch wanted faster onboarding. Rather than add another automated step immediately, it recorded when each stage started and finished. The longest delay was waiting for a review owner to pick up the request. The first improvement was clearer ownership, not more code. If you are coordinating a process, start with an event history that distinguishes active work from waiting. That makes the next improvement a decision based on the actual workflow rather than the busiest looking chart.",
+      "claim": {
+        "item_id": 6,
+        "source_revision_id": 6,
+        "evidence_offset": 0,
+        "evidence_anchor": "The fictional Birch team recorded step timestamps and found that review waiting dominated its onboarding workflow; it clarified ownership before adding another automated step.",
+        "source": {
+          "id": 6,
+          "item_id": 6,
+          "content_hash": "99d3885a0fac86ab2c7f6e922164c7ca1afae66b8717fc8cec9c7786886afc6f",
+          "title": "Measure waiting before adding automation",
+          "url": "https://build.example/stories/ops-observability",
+          "published_at": "2026-11-01",
+          "body": "The fictional Birch team recorded step timestamps and found that review waiting dominated its onboarding workflow; it clarified ownership before adding another automated step.",
+          "coverage": "complete fictional note",
+          "locator_kind": "exact quotation",
+          "transcript_url": "",
+          "enclosure_url": "",
+          "authors": "Fictional editorial team"
+        }
+      },
+      "audio": "audio/podcast/ops-observability.mp3",
+      "seconds": 28.75733333333333,
+      "bytes": 346220,
+      "sha256": "43114dc28f7dbcdaa92c956dc8f66336fc427786b95b3f0650483b09de8489eb"
+    }
+  ],
+  "intro": {
+    "id": "intro",
+    "narration": "Welcome to your personal briefing. Here are the ideas selected for your interests today. Let us get into it.",
+    "audio": "audio/podcast/intro.mp3",
+    "seconds": 6.037333333333334,
+    "bytes": 73484,
+    "sha256": "2eda7c8f1fd5a34fcd10a2a0b34c37316fa3dda24acdc7a1841c4b5935aa144f"
+  },
+  "outro": {
+    "id": "outro",
+    "narration": "That is your briefing. You can revisit any chapter, read the transcript, or open the sources behind each story. Thanks for listening.",
+    "audio": "audio/podcast/outro.mp3",
+    "seconds": 7.8293333333333335,
+    "bytes": 95084,
+    "sha256": "eed069baa738cad8e359a42e5b036e2e08e38a0758efc0871d3e7c7dbf5c5912"
+  }
+}
