@@ -1,0 +1,23 @@
+# Security review — Personal Signal viewer
+
+Reviewed on 2026-11-29. Application baseline: `a72173ad89ae75abd0a930871c800c7e75b42959`. Documentation, copy corrections and the reproducible CI scanner were added after the baseline review; the final committed files/history are scanned again before release.
+
+## Result
+
+Gitleaks 8.30.1 found no secret matches in the prepared fresh Git history or committed tree. The live HTML, JavaScript and fictional JSON were also scanned without secret matches. npm audit reported zero known vulnerabilities in the lockfile on this date. The live site returned 404 for `/.env`, `/.git/config` and `/source.zip`. Its CSP restricts connections/scripts/styles/media to the same origin and blocks embedding. All six local desktop/mobile Chromium checks passed, including safe text rendering, incorrect quotations, changed snapshots and no external requests during the tested interaction.
+
+No exposed credential or confirmed exploitable vulnerability was identified within these reviewed paths. This is a bounded local review, not a managed Codex Security scan, penetration test or security certification. The managed scan service was unavailable in the session.
+
+## Authority and network inventory
+
+This public candidate serves fixed fictional JSON/audio and browser verification code. It has no runtime backend or provider adapter. The browser checker is not a trusted publisher signature or factual verification service.
+
+The viewer fetches its fixed same-origin JSON and MP3 assets. RSS export uses a local object URL. There is no arbitrary URL fetcher, visitor upload, paid model/TTS call, account service or analytics implementation.
+
+## Coverage and limitations
+
+Only the viewer release candidate and selected active-site paths are covered. The private generation backend, historical hosting artifacts, server account controls and all prior copies are outside this review. An active-site 404 is not evidence that a file was never exposed or that previous copies have been erased. Checksums and exact quotations provide structural traceability, not authenticity or truth.
+
+The checks combined local default-rule secret scans, tracked-file inventories, lockfile advisory checks, and manual review of input/rendering/authority paths. No live keys were exercised. The public Git history available locally was checked; unreferenced/deleted objects, forks, caches and unrelated private repositories were not cleared. Screenshots and media were inventoried for provenance; binary files are not exhaustively analyzed for embedded secrets.
+
+Repeat [the release checks](../SECURITY.md) after code, dependency, configuration or deployment changes.
