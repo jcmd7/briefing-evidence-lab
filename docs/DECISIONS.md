@@ -17,3 +17,7 @@ The public checker does not authenticate publishers, evaluate arbitrary generate
 The product keeps source inspection next to the transcript. A separate evidence page added a competing destination, so it was removed along with its old UI and narration assets. Its deterministic verification cases remain in code and tests; old page URLs redirect to the podcast.
 
 JD Levine owns the project direction and public release scope. Codex assisted implementation, verification and documentation.
+
+## Demo copy
+
+The product page keeps one short note identifying sample data and prerecorded narration or simulated provider actions. Detailed implementation and trust boundaries live in the README and engineering notes. Action status and failure messages remain specific so visitors can understand what happened.

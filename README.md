@@ -14,7 +14,7 @@ Choose interests and sources, assemble a personalized audio episode, and listen 
 3. Change **Lead with** and choose **Standard**; assemble again to compare the actual chapters.
 4. Read the transcript, inspect sources, or download the assembled WAV.
 
-The six stories and three publications are fictional. Narration is prerecorded with a stock Kokoro voice. Selection, ordering, audio assembly and export run locally; no account, API key, live model call or paid generation is required. This public showcase demonstrates the listening and personalization experience; the private podcast generation backend is excluded.
+The demo assembles prerecorded Kokoro narration from six fictional stories. Selection, ordering, playback and WAV export run in your browser.
 
 ## Engineering demonstrated
 
@@ -43,8 +43,8 @@ Open [localhost:8080](http://localhost:8080). HTTPS or localhost is needed for W
 
 ## Decisions and scope
 
-Prerecorded chapter assembly makes audible personalization inspectable without exposing private feeds or funding unrestricted generation. It does not demonstrate live retrieval, summarization, narration inference or a dynamically hosted podcast subscription. A matching quotation/hash establishes internal fixture traceability, not factual truth or publisher authenticity. Numeric membership is not semantic evaluation.
+Prerecorded chapter assembly makes personalization fast and reproducible. Live retrieval, summarization and speech generation belong to the private backend and sit outside this public release. Source checks verify quotation and revision consistency; semantic accuracy and publisher identity require separate review.
 
-Maintained by JD Levine. Implementation, fictional fixtures, tests and documentation were developed with Codex assistance. Private source, original private history and operating data are excluded.
+Maintained by JD Levine, with Codex assistance on implementation, fixtures, tests and documentation.
 
 [Engineering](docs/ENGINEERING.md) · [Decisions](docs/DECISIONS.md) · [Security](SECURITY.md) · [Dated review](docs/SECURITY-REVIEW.md) · [Portfolio evaluation terms](LICENSE)
