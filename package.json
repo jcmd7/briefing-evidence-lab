@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "test": "node --test tests/evidence.test.mjs",
+    "check:fixtures": "node scripts/check-fixtures.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

@@ -18,7 +18,7 @@ The viewer loads only a fixed same-origin fixture URL. It has no arbitrary URL f
 
 The fixture and checker are delivered by the same site. A hash detects a mismatch against the supplied record; it cannot authenticate the publisher or protect against a site operator changing both data and hash. Correct offsets do not establish factual accuracy or semantic support. Source attribution and fiction labels remain visible.
 
-The offline fixture evaluation table is not dynamically rerun by the browser and is not evidence about all possible generated content. Fresh browser checks are limited to the selected snapshot, source identity and exact quotation.
+The fixture table is computed freshly by `web/evaluation.js`, using the public evidence verifier and chapter/attribution contracts. The same eight cases run per profile under Node. It is a synthetic regression set, not evidence about all possible generated content. Numeric membership checks do not establish semantic support; a reversed-number counterexample is explicitly tested.
 
 ## Deployment and privacy
 
@@ -28,6 +28,12 @@ No application cookies, analytics, local storage or account system are implement
 
 ## Validation and next work
 
-The six Chromium checks cover two viewport projects and three behavioral cases each. They include actual playback, profile changes, wrong quotations, archived/current selection, parseable RSS/enclosure retrieval, changed snapshots, safe text rendering and Unicode offsets. No external request occurred during the tested local interaction.
+The Chromium suite covers two viewport projects and three behavioral cases each. Node tests also exercise malformed identities, duplicate claim IDs, corrupted-source evaluation and the numeric/semantic boundary. They include actual playback, profile changes, wrong quotations, archived/current selection, parseable RSS/enclosure retrieval, changed snapshots, safe text rendering and Unicode offsets. No external request occurred during the tested local interaction.
 
 Useful extensions are browser-engine/device acceptance, a versioned fixture schema and explicit per-claim error handling for a future untrusted-import feature. None is required to inspect the fixed public examples. The private pipeline and its implementation details are outside this repository.
+
+## Reproduce the fixture table
+
+`npm run check:fixtures` executes the eight cases for both profiles and checks audio size/SHA-256. `web/data/demo.json` carries the fictional source/audio artifacts, not stored pass flags. `web/evidence.js` is independent of DOM initialization and can be imported by Node or the browser. `web/app.js` retains its verifier re-export for existing consumers.
+
+The public chapter validator requires unambiguous known claims, valid structural evidence, current-only claims when requested, and narration numeric tokens drawn from those claims. It does not validate number order, units, causal meaning or semantic entailment. The attribution rule accepts only an exact supported byline match; name mentions remain unknown. No live extraction or model call is added.

@@ -21,3 +21,7 @@ Only the viewer release candidate and selected active-site paths are covered. Th
 The checks combined local default-rule secret scans, tracked-file inventories, lockfile advisory checks, and manual review of input/rendering/authority paths. No live keys were exercised. The public Git history available locally was checked; unreferenced/deleted objects, forks, caches and unrelated private repositories were not cleared. Screenshots and media were inventoried for provenance; binary files are not exhaustively analyzed for embedded secrets.
 
 Repeat [the release checks](../SECURITY.md) after code, dependency, configuration or deployment changes.
+
+## Public verifier follow-up
+
+The verifier now rejects malformed/missing numeric identity fields and invalid source-field shapes before checking hashes. A DOM-free module is shared with Node tests. Eight fresh deterministic cases replace stored fixture pass flags; an explicit reversed-number counterexample documents the difference between token membership and semantic correctness. No network import, provider endpoint or new credential requirement is introduced.
