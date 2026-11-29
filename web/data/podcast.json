@@ -4,17 +4,17 @@
     {
       "id": "dispatch",
       "name": "Product Dispatch",
-      "description": "Fictional product and AI field notes"
+      "description": "product and AI field notes"
     },
     {
       "id": "build",
       "name": "Build Journal",
-      "description": "Fictional engineering case notes"
+      "description": "engineering case notes"
     },
     {
       "id": "ops",
       "name": "Operations Weekly",
-      "description": "Fictional service and workflow notes"
+      "description": "service and workflow notes"
     }
   ],
   "stories": [

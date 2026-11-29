@@ -40,7 +40,7 @@ function preview() {
   $("assemble").disabled = busy || !stories.length;
   if (!busy && currentKey && currentKey !== JSON.stringify(prefs))
     $("assembly-status").textContent =
-      "Preferences changed. Assemble again to update the episode; the player still contains your last brief.";
+      "Preferences changed. Assemble again to update your episode.";
 }
 async function assemble(event) {
   event?.preventDefault();
@@ -50,8 +50,7 @@ async function assemble(event) {
   if (!selected.length) return;
   busy = true;
   preview();
-  $("assembly-status").textContent =
-    "Decoding and joining your prerecorded chapters locally…";
+  $("assembly-status").textContent = "Assembling your episode…";
   let context;
   try {
     context = new AudioContext({ sampleRate: 24000 });
@@ -90,11 +89,10 @@ async function assemble(event) {
     });
     $("episode-title").textContent =
       `${topics[selected[0].topic]} & your interests`;
-    $("episode-tag").textContent =
-      `${selected.length} STORIES / ASSEMBLED LOCALLY`;
+    $("episode-tag").textContent = `${selected.length} STORIES / YOUR EPISODE`;
     $("episode-duration").textContent = time(offset);
     $("episode-summary").textContent =
-      `Your ${prefs.length === "quick" ? "quick" : "standard"} briefing, starting with ${topics[selected[0].topic].toLowerCase()}. ${new Set(selected.map((story) => story.sourceId)).size} fictional sources.`;
+      `Your ${prefs.length === "quick" ? "quick" : "standard"} briefing, starting with ${topics[selected[0].topic].toLowerCase()}. ${new Set(selected.map((story) => story.sourceId)).size} sources.`;
     $("chapter-list").replaceChildren();
     $("transcript").replaceChildren();
     $("source-inspector").replaceChildren();
@@ -131,13 +129,17 @@ async function assemble(event) {
       if (row.claim) {
         const article = element("article");
         const result = await verifyEvidence(row.claim);
-        const check = element("p", result.reason, "check");
+        const check = element(
+          "p",
+          result.valid ? "Quote matches the source note." : result.reason,
+          "check",
+        );
         check.dataset.valid = String(result.valid);
         article.append(
           element("h3", title),
           element(
             "p",
-            `${catalog.sources.find((source) => source.id === row.sourceId).name} · fictional fixture`,
+            `${catalog.sources.find((source) => source.id === row.sourceId).name}`,
           ),
           element("blockquote", row.claim.source.body),
           check,
@@ -146,8 +148,7 @@ async function assemble(event) {
       }
     }
     currentKey = JSON.stringify(prefs);
-    $("assembly-status").textContent =
-      "Ready to listen. This episode was assembled from prerecorded AI narration; no live generation was used.";
+    $("assembly-status").textContent = "Ready to listen.";
   } catch (error) {
     $("assembly-status").textContent =
       `Could not assemble: ${error.message} Your previous episode is still available.`;
