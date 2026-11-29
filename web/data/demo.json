@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "fixture_date": "2026-11-21",
+  "mode": "deterministic_offline",
+  "model_calls": 0,
+  "tts": "Local system voice; generated at build time",
+  "data_notice": "All publishers, events and results in this demo are fictional.",
+  "profiles": [
+    {
+      "id": "engineering",
+      "label": "Product & engineering",
+      "description": "Release details, measured results and technical limits.",
+      "sources": [
+        "release",
+        "research"
+      ],
+      "chapters": [
+        {
+          "heading": "Northstar queue pilot: measured throughput",
+          "narration": "Personal Signal. This demonstration uses fictional sources and a local synthetic voice. From Northstar Release Notes: Northstar queue pilot: measured throughput. The accessible source states: The fictional Northstar pilot processed 90 documents in its corrected measured trial. These statements are source-attributed and have not been independently verified.",
+          "start_seconds": 0.0,
+          "claim_ids": [
+            4
+          ]
+        },
+        {
+          "heading": "Fieldnote retrieval experiment: a bounded result",
+          "narration": "From Fieldnote Research: Fieldnote retrieval experiment: a bounded result. Only an excerpt was accessible. The accessible source states: The fictional Fieldnote experiment found matching source passages for 18 of 20 annotated questions. These statements are source-attributed and have not been independently verified.",
+          "start_seconds": 21.98,
+          "claim_ids": [
+            2
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": 1,
+          "item_id": 1,
+          "source_revision_id": 1,
+          "creator": "Northstar Release Notes",
+          "claim_text": "The fictional Northstar pilot processed 120 documents in its first measured trial.",
+          "stance": "assertion",
+          "speaker": "Northstar Demo Team",
+          "speaker_basis": "byline_author_voice",
+          "evidence_anchor": "The fictional Northstar pilot processed 120 documents in its first measured trial.",
+          "evidence_offset": 0,
+          "extraction_method": "offline_demo",
+          "source": {
+            "id": 1,
+            "item_id": 1,
+            "content_hash": "268435a1754d24dbea7e07a00f075c9c6cfdc4b80d5b08eab71f18ee4238e191",
+            "title": "Northstar queue pilot: measured throughput",
+            "url": "https://example.test/release",
+            "published_at": "2026-11-20T18:00:00+00:00",
+            "body": "The fictional Northstar pilot processed 120 documents in its first measured trial. The trial used a fixed input set and did not measure production reliability. The team said a broader evaluation would be needed before rollout.",
+            "coverage": "full",
+            "locator_kind": "text",
+            "transcript_url": "",
+            "enclosure_url": "",
+            "authors": "Northstar Demo Team"
+          },
+          "current": false
+        },
+        {
+          "id": 2,
+          "item_id": 2,
+          "source_revision_id": 2,
+          "creator": "Fieldnote Research",
+          "claim_text": "The fictional Fieldnote experiment found matching source passages for 18 of 20 annotated questions.",
+          "stance": "assertion",
+          "speaker": "Fieldnote Demo Team",
+          "speaker_basis": "byline_author_voice",
+          "evidence_anchor": "The fictional Fieldnote experiment found matching source passages for 18 of 20 annotated questions.",
+          "evidence_offset": 0,
+          "extraction_method": "offline_demo",
+          "source": {
+            "id": 2,
+            "item_id": 2,
+            "content_hash": "35c9215abbf09be41a2e533108d7430a6148b8b8cf3b9328b95d503c2b5f3a17",
+            "title": "Fieldnote retrieval experiment: a bounded result",
+            "url": "https://example.test/research",
+            "published_at": "2026-11-20T18:00:00+00:00",
+            "body": "The fictional Fieldnote experiment found matching source passages for 18 of 20 annotated questions. Only this excerpt is available in the demo; the full study and remaining questions are not accessible. Passage matching does not establish that every answer is correct.",
+            "coverage": "excerpt",
+            "locator_kind": "text",
+            "transcript_url": "",
+            "enclosure_url": "",
+            "authors": "Fieldnote Demo Team"
+          },
+          "current": true
+        },
+        {
+          "id": 3,
+          "item_id": 3,
+          "source_revision_id": 3,
+          "creator": "Bridge Operations Journal",
+          "claim_text": "The fictional Bridge team required human approval before its pilot could write to an external system.",
+          "stance": "assertion",
+          "speaker": "Bridge Demo Team",
+          "speaker_basis": "byline_author_voice",
+          "evidence_anchor": "The fictional Bridge team required human approval before its pilot could write to an external system.",
+          "evidence_offset": 0,
+          "extraction_method": "offline_demo",
+          "source": {
+            "id": 3,
+            "item_id": 3,
+            "content_hash": "d55fb926b562dc28ac172b24dd891a92f405a2f8cbb9f33e0d8db84b07abd6a9",
+            "title": "Bridge rollout: review before external action",
+            "url": "https://example.test/rollout",
+            "published_at": "2026-11-20T18:00:00+00:00",
+            "body": "The fictional Bridge team required human approval before its pilot could write to an external system. The rollout began with a small internal group and a reversible test environment. No claim is made about deployment to real customer systems.",
+            "coverage": "full",
+            "locator_kind": "text",
+            "transcript_url": "",
+            "enclosure_url": "",
+            "authors": "Bridge Demo Team"
+          },
+          "current": true
+        },
+        {
+          "id": 4,
+          "item_id": 1,
+          "source_revision_id": 4,
+          "creator": "Northstar Release Notes",
+          "claim_text": "The fictional Northstar pilot processed 90 documents in its corrected measured trial.",
+          "stance": "assertion",
+          "speaker": "Northstar Demo Team",
+          "speaker_basis": "byline_author_voice",
+          "evidence_anchor": "The fictional Northstar pilot processed 90 documents in its corrected measured trial.",
+          "evidence_offset": 0,
+          "extraction_method": "offline_demo",
+          "source": {
+            "id": 4,
+            "item_id": 1,
+            "content_hash": "f6ffc597a33b5648f1b983f2b28bc0f3452cb1ccf8edfd181d986d772a886e07",
+            "title": "Northstar queue pilot: measured throughput",
+            "url": "https://example.test/release",
+            "published_at": "2026-11-20T18:00:00+00:00",
+            "body": "The fictional Northstar pilot processed 90 documents in its corrected measured trial. The initial count included duplicate requests. The trial used a fixed input set and did not measure production reliability. The team said a broader evaluation would be needed before rollout.",
+            "coverage": "full",
+            "locator_kind": "text",
+            "transcript_url": "",
+            "enclosure_url": "",
+            "authors": "Northstar Demo Team"
+          },
+          "current": true
+        }
+      ],
+      "audio": "audio/engineering.mp3",
+      "audio_seconds": 46.3,
+      "audio_sha256": "7a1cc9aef647198f8e5a54e27db0403c35367bb284f277f21f8361b547c66bb9",
+      "audio_size_bytes": 555511,
+      "evaluation": [
+        {
+          "name": "Invented quotation",
+          "expected": "blocked",
+          "actual": "blocked",
+          "passed": true,
+          "detail": "Evidence anchor must occur verbatim in stored source content"
+        },
+        {
+          "name": "Changed text with an old revision ID",
+          "expected": "blocked",
+          "actual": "blocked",
+          "passed": true,
+          "detail": "Source revision does not match the supplied source snapshot"
+        },
+        {
+          "name": "Unknown claim ID in narration",
+          "expected": "blocked",
+          "actual": "blocked",
+          "passed": true,
+          "detail": "Segment #0 references non-source claims"
+        },
+        {
+          "name": "Obsolete number against corrected evidence",
+          "expected": "blocked",
+          "actual": "blocked",
+          "passed": true,
+          "detail": "Deterministic number tracing; semantic support still needs review."
+        },
+        {
+          "name": "Current number against corrected evidence",
+          "expected": "accepted",
+          "actual": "accepted",
+          "passed": true,
+          "detail": "Deterministic number tracing; semantic support still needs review."
+        },
+        {
+          "name": "Old evidence survives the correction",
+          "expected": "retained",
+          "actual": "retained",
+          "passed": true,
+          "detail": "The historical claim still resolves to its original full source snapshot."
+        },
+        {
+          "name": "Current extraction excludes obsolete evidence",
+          "expected": "isolated",
+          "actual": "isolated",
+          "passed": true,
+          "detail": "Historical claims remain available without entering the current briefing as current evidence."
+        },
+        {
+          "name": "A mentioned name is not the speaker",
+          "expected": "unknown",
+          "actual": "unknown",
+          "passed": true,
+          "detail": "Names alone do not establish attribution."
+        }
+      ],
+      "historical_episode_id": 1,
+      "historical_claim_ids": [
+        1,
+        2
+      ],
+      "revision_example": {
+        "old_claim_id": 1,
+        "current_claim_id": 4
+      },
+      "stages": {
+        "feeds_ingested": 3,
+        "source_revisions": 4,
+        "selected_chapters": 2,
+        "anchored_claims": 4,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "solutions",
+      "label": "Operations & solutions",
+      "description": "Rollout decisions, implementation constraints and customer impact.",
+      "sources": [
+        "rollout",
+        "research"
+      ],
+      "chapters": [
+        {
+          "heading": "Bridge rollout: review before external action",
+          "narration": "Personal Signal. This demonstration uses fictional sources and a local synthetic voice. From Bridge Operations Journal: Bridge rollout: review before external action. The accessible source states: The fictional Bridge team required human approval before its pilot could write to an external system. These statements are source-attributed and have not been independently verified.",
+          "start_seconds": 0.0,
+          "claim_ids": [
+            2
+          ]
+        },
+        {
+          "heading": "Fieldnote retrieval experiment: a bounded result",
+          "narration": "From Fieldnote Research: Fieldnote retrieval experiment: a bounded result. Only an excerpt was accessible. The accessible source states: The fictional Fieldnote experiment found matching source passages for 18 of 20 annotated questions. These statements are source-attributed and have not been independently verified.",
+          "start_seconds": 22.81,
+          "claim_ids": [
+            3
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": 1,
+          "item_id": 1,
+          "source_revision_id": 1,
+          "creator": "Northstar Release Notes",
+          "claim_text": "The fictional Northstar pilot processed 120 documents in its first measured trial.",
+          "stance": "assertion",
+          "speaker": "Northstar Demo Team",
+          "speaker_basis": "byline_author_voice",
+          "evidence_anchor": "The fictional Northstar pilot processed 120 documents in its first measured trial.",
+          "evidence_offset": 0,
+          "extraction_method": "offline_demo",
+          "source": {
+            "id": 1,
+            "item_id": 1,
+            "content_hash": "268435a1754d24dbea7e07a00f075c9c6cfdc4b80d5b08eab71f18ee4238e191",
+            "title": "Northstar queue pilot: measured throughput",
+            "url": "https://example.test/release",
+            "published_at": "2026-11-20T18:00:00+00:00",
+            "body": "The fictional Northstar pilot processed 120 documents in its first measured trial. The trial used a fixed input set and did not measure production reliability. The team said a broader evaluation would be needed before rollout.",
+            "coverage": "full",
+            "locator_kind": "text",
+            "transcript_url": "",
+            "enclosure_url": "",
+            "authors": "Northstar Demo Team"
+          },
+          "current": false
+        },
+        {
+          "id": 2,
+          "item_id": 3,
+          "source_revision_id": 3,
+          "creator": "Bridge Operations Journal",
+          "claim_text": "The fictional Bridge team required human approval before its pilot could write to an external system.",
+          "stance": "assertion",
+          "speaker": "Bridge Demo Team",
+          "speaker_basis": "byline_author_voice",
+          "evidence_anchor": "The fictional Bridge team required human approval before its pilot could write to an external system.",
+          "evidence_offset": 0,
+          "extraction_method": "offline_demo",
+          "source": {
+            "id": 3,
+            "item_id": 3,
+            "content_hash": "d55fb926b562dc28ac172b24dd891a92f405a2f8cbb9f33e0d8db84b07abd6a9",
+            "title": "Bridge rollout: review before external action",
+            "url": "https://example.test/rollout",
+            "published_at": "2026-11-20T18:00:00+00:00",
+            "body": "The fictional Bridge team required human approval before its pilot could write to an external system. The rollout began with a small internal group and a reversible test environment. No claim is made about deployment to real customer systems.",
+            "coverage": "full",
+            "locator_kind": "text",
+            "transcript_url": "",
+            "enclosure_url": "",
+            "authors": "Bridge Demo Team"
+          },
+          "current": true
+        },
+        {
+          "id": 3,
+          "item_id": 2,
+          "source_revision_id": 2,
+          "creator": "Fieldnote Research",
+          "claim_text": "The fictional Fieldnote experiment found matching source passages for 18 of 20 annotated questions.",
+          "stance": "assertion",
+          "speaker": "Fieldnote Demo Team",
+          "speaker_basis": "byline_author_voice",
+          "evidence_anchor": "The fictional Fieldnote experiment found matching source passages for 18 of 20 annotated questions.",
+          "evidence_offset": 0,
+          "extraction_method": "offline_demo",
+          "source": {
+            "id": 2,
+            "item_id": 2,
+            "content_hash": "35c9215abbf09be41a2e533108d7430a6148b8b8cf3b9328b95d503c2b5f3a17",
+            "title": "Fieldnote retrieval experiment: a bounded result",
+            "url": "https://example.test/research",
+            "published_at": "2026-11-20T18:00:00+00:00",
+            "body": "The fictional Fieldnote experiment found matching source passages for 18 of 20 annotated questions. Only this excerpt is available in the demo; the full study and remaining questions are not accessible. Passage matching does not establish that every answer is correct.",
+            "coverage": "excerpt",
+            "locator_kind": "text",
+            "transcript_url": "",
+            "enclosure_url": "",
+            "authors": "Fieldnote Demo Team"
+          },
+          "current": true
+        },
+        {
+          "id": 4,
+          "item_id": 1,
+          "source_revision_id": 4,
+          "creator": "Northstar Release Notes",
+          "claim_text": "The fictional Northstar pilot processed 90 documents in its corrected measured trial.",
+          "stance": "assertion",
+          "speaker": "Northstar Demo Team",
+          "speaker_basis": "byline_author_voice",
+          "evidence_anchor": "The fictional Northstar pilot processed 90 documents in its corrected measured trial.",
+          "evidence_offset": 0,
+          "extraction_method": "offline_demo",
+          "source": {
+            "id": 4,
+            "item_id": 1,
+            "content_hash": "f6ffc597a33b5648f1b983f2b28bc0f3452cb1ccf8edfd181d986d772a886e07",
+            "title": "Northstar queue pilot: measured throughput",
+            "url": "https://example.test/release",
+            "published_at": "2026-11-20T18:00:00+00:00",
+            "body": "The fictional Northstar pilot processed 90 documents in its corrected measured trial. The initial count included duplicate requests. The trial used a fixed input set and did not measure production reliability. The team said a broader evaluation would be needed before rollout.",
+            "coverage": "full",
+            "locator_kind": "text",
+            "transcript_url": "",
+            "enclosure_url": "",
+            "authors": "Northstar Demo Team"
+          },
+          "current": true
+        }
+      ],
+      "audio": "audio/solutions.mp3",
+      "audio_seconds": 47.1,
+      "audio_sha256": "3f49c73b46fce85b9650fcc6ee289dd0f74fa16c5fcec6de95c96ba4d7d2b709",
+      "audio_size_bytes": 565542,
+      "evaluation": [
+        {
+          "name": "Invented quotation",
+          "expected": "blocked",
+          "actual": "blocked",
+          "passed": true,
+          "detail": "Evidence anchor must occur verbatim in stored source content"
+        },
+        {
+          "name": "Changed text with an old revision ID",
+          "expected": "blocked",
+          "actual": "blocked",
+          "passed": true,
+          "detail": "Source revision does not match the supplied source snapshot"
+        },
+        {
+          "name": "Unknown claim ID in narration",
+          "expected": "blocked",
+          "actual": "blocked",
+          "passed": true,
+          "detail": "Segment #0 references non-source claims"
+        },
+        {
+          "name": "Obsolete number against corrected evidence",
+          "expected": "blocked",
+          "actual": "blocked",
+          "passed": true,
+          "detail": "Deterministic number tracing; semantic support still needs review."
+        },
+        {
+          "name": "Current number against corrected evidence",
+          "expected": "accepted",
+          "actual": "accepted",
+          "passed": true,
+          "detail": "Deterministic number tracing; semantic support still needs review."
+        },
+        {
+          "name": "Old evidence survives the correction",
+          "expected": "retained",
+          "actual": "retained",
+          "passed": true,
+          "detail": "The historical claim still resolves to its original full source snapshot."
+        },
+        {
+          "name": "Current extraction excludes obsolete evidence",
+          "expected": "isolated",
+          "actual": "isolated",
+          "passed": true,
+          "detail": "Historical claims remain available without entering the current briefing as current evidence."
+        },
+        {
+          "name": "A mentioned name is not the speaker",
+          "expected": "unknown",
+          "actual": "unknown",
+          "passed": true,
+          "detail": "Names alone do not establish attribution."
+        }
+      ],
+      "historical_episode_id": 1,
+      "historical_claim_ids": [
+        2,
+        3
+      ],
+      "revision_example": {
+        "old_claim_id": 1,
+        "current_claim_id": 4
+      },
+      "stages": {
+        "feeds_ingested": 3,
+        "source_revisions": 4,
+        "selected_chapters": 2,
+        "anchored_claims": 4,
+        "model_calls": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "personal-signal-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "prettier": "3.6.2"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

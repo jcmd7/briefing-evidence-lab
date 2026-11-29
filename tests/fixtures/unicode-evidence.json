@@ -1,0 +1,21 @@
+{
+  "id": 1,
+  "item_id": 1,
+  "source_revision_id": 1,
+  "evidence_anchor": "A fictional laboratory reported a bounded result.",
+  "evidence_offset": 8,
+  "source": {
+    "title": "Unicode fixture",
+    "url": "https://example.test/unicode",
+    "published_at": "2026-11-21",
+    "body": "🧪 Note. A fictional laboratory reported a bounded result.",
+    "coverage": "full",
+    "locator_kind": "text",
+    "transcript_url": "",
+    "enclosure_url": "",
+    "authors": "",
+    "id": 1,
+    "item_id": 1,
+    "content_hash": "0d0b56ebef4734b0433391d8b49d7c20d4b808cc4cac87180981a376319ee4fe"
+  }
+}
