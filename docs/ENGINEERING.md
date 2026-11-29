@@ -1,47 +1,31 @@
 # Engineering notes
 
-## Verification contract
+## Personalization and audio assembly
 
-`web/app.js` exports `verifyEvidence`. For the selected claim it constructs a source object using a fixed, sorted field list, serializes it with JSON, and recomputes SHA-256 using Web Crypto. It independently checks source-revision identity, item identity and the quotation at its recorded offset. The displayed result passes only when all three checks pass.
+`web/selection.js` filters the six fictional stories by interests and sources, then ranks chapters in a stable topic round-robin with the selected lead first. Quick chooses at most two stories, standard at most four. Empty matches do not silently restore excluded content.
 
-Offsets are Unicode code points, using `Array.from`, rather than UTF-16 string indices. A cross-language fixture exercises emoji and accented text so a stored quotation cannot shift merely because JavaScript counts surrogate pairs differently.
+`web/podcast.js` verifies MP3 byte count and SHA-256 before decoding selected chapters in one 24 kHz AudioContext. It joins actual mono samples into a PCM WAV, derives chapter timestamps from decoded durations, and installs one player/download URL. Superseded URLs are revoked and assembly cannot overlap. Changed preferences are marked until the visitor assembles again. An assembly error leaves the previous playable episode available. The downloadable WAV is not a publicly hosted subscription feed. See [narration provenance](NARRATION.md).
 
-This format is a contract for these authored fixtures, not a universal cross-language canonical JSON standard. External ingest would require schema/version validation, input size bounds, error states and an agreed canonicalization contract.
+## Evidence and safe rendering
 
-## Rendering and asynchronous work
+`web/evidence.js` exports `verifyEvidence`. It constructs a source object using a fixed, sorted field list, serializes it with JSON and recomputes SHA-256 with Web Crypto. Source-revision identity, item identity and the exact quotation at its recorded offset are independently checked. All must match for a passing result in **Inspect sources**.
 
-Fixture text uses `textContent`, text nodes and a `mark` element. It is not inserted as HTML. A monotonically increasing render token discards stale asynchronous hash results when the visitor changes the selected claim. The browser test injects an HTML-looking source string and confirms it remains text while the altered snapshot is held.
+Offsets are Unicode code points (`Array.from`), rather than UTF-16 string indices. A cross-language regression fixture exercises emoji and accented text. This authored fixture format is not a universal canonical JSON standard; external ingest would need schema/version validation, size bounds and an agreed canonicalization contract.
 
-The viewer loads only a fixed same-origin fixture URL. It has no arbitrary URL fetcher, upload handler, provider proxy or visitor-supplied data endpoint. Audio paths are authored fixture values. The RSS builder escapes XML text and enclosure URLs and releases its temporary object URL.
+Transcript and source text use `textContent`, not HTML. The browser regression test injects an HTML-looking source string into the actual podcast catalog and confirms it remains text while its changed snapshot is held. The page loads a fixed same-origin catalog and authored audio paths. There is no arbitrary URL fetcher, upload handler or provider proxy.
 
-## Trust boundary
+## Verification regression fixtures
 
-The fixture and checker are delivered by the same site. A hash detects a mismatch against the supplied record; it cannot authenticate the publisher or protect against a site operator changing both data and hash. Correct offsets do not establish factual accuracy or semantic support. Source attribution and fiction labels remain visible.
+The separate evidence page and its legacy UI, audio and RSS export have been removed. Old `/evidence-lab` and `/evidence-lab.html` links redirect to the podcast. Verification remains available in the product's source inspector and executable regression cases.
 
-The fixture table is computed freshly by `web/evaluation.js`, using the public evidence verifier and chapter/attribution contracts. The same eight cases run per profile under Node. It is a synthetic regression set, not evidence about all possible generated content. Numeric membership checks do not establish semantic support; a reversed-number counterexample is explicitly tested.
+`tests/fixtures/evidence-profiles.json` retains fictional archived/current source records. `web/evaluation.js` executes eight deterministic cases per fixture profile, shared by Node tests and `npm run check:fixtures`. These checks reject invented quotations, changed snapshots, unknown/ambiguous claims, obsolete numeric tokens and current narration based on archived evidence. Attribution accepts only an exact supported byline match; a name mention stays unknown. The removed page's audio assets are not needed by these tests. The fixture command separately checks all eight current narration files and six podcast source snapshots.
 
-## Deployment and privacy
+Numeric membership is not semantic support: a sentence reversing `18 of 20` to `20 of 18` can pass the token check, and a test preserves that counterexample. These synthetic cases do not measure model quality or factual accuracy.
 
-Only `web/` is served. `vercel.json` restricts scripts, styles, media and connections to the same origin, blocks objects/embedding, disables camera/microphone/geolocation and sets nosniff/referrer headers. No environment variables are required. Do not add provider keys to this viewer or expose the private backend as an unbounded endpoint.
+## Trust, deployment and privacy
 
-No application cookies, analytics, local storage or account system are implemented. The hosting provider receives normal static asset requests; the browser may cache assets according to hosting defaults. Browser audio is illustrative synthetic speech, not a real speaker recording.
+The site delivers both the fixtures and checker. A hash detects mismatch against the supplied record; it does not authenticate a publisher or protect against an operator changing both data and hash. Matching offsets do not establish factual truth or semantic entailment. Fiction labels remain visible.
 
-## Validation and next work
+Only `web/` is served. The CSP restricts scripts, styles and connections to this origin, permits blob audio, blocks embedding/objects, disables camera/microphone/geolocation, and adds nosniff/referrer headers. No environment variables, account system, application cookies, analytics or persistent preference storage are required. The hosting provider receives normal asset requests. Do not expose private feeds, provider keys or the private generation backend.
 
-The Chromium suite covers two viewport projects and three behavioral cases each. Node tests also exercise malformed identities, duplicate claim IDs, corrupted-source evaluation and the numeric/semantic boundary. They include actual playback, profile changes, wrong quotations, archived/current selection, parseable RSS/enclosure retrieval, changed snapshots, safe text rendering and Unicode offsets. No external request occurred during the tested local interaction.
-
-Useful extensions are browser-engine/device acceptance, a versioned fixture schema and explicit per-claim error handling for a future untrusted-import feature. None is required to inspect the fixed public examples. The private pipeline and its implementation details are outside this repository.
-
-## Reproduce the fixture table
-
-`npm run check:fixtures` executes the eight cases for both profiles and checks audio size/SHA-256. `web/data/demo.json` carries the fictional source/audio artifacts, not stored pass flags. `web/evidence.js` is independent of DOM initialization and can be imported by Node or the browser. `web/app.js` retains its verifier re-export for existing consumers.
-
-The public chapter validator requires unambiguous known claims, valid structural evidence, current-only claims when requested, and narration numeric tokens drawn from those claims. It does not validate number order, units, causal meaning or semantic entailment. The attribution rule accepts only an exact supported byline match; name mentions remain unknown. No live extraction or model call is added.
-
-## Product showcase layer (2026-11-29)
-
-The root is now the Personal Podcast Showcase. `selection.js` filters the independently written six-story catalog by interests and sources, then ranks chapters in a stable topic round-robin with the selected lead first. Quick chooses at most two stories, standard at most four. Empty matches do not silently restore excluded content.
-
-`podcast.js` verifies MP3 byte count and SHA-256 before decoding all selected chapters in one 24 kHz AudioContext. It joins actual mono samples into a PCM WAV, derives chapter timestamps from decoded durations, and installs one player/download URL. Superseded URLs are revoked and assembly cannot overlap. Changed preferences are explicitly marked until the visitor assembles again. Transcript/source DOM uses textContent. An error leaves the previous playable episode available.
-
-The hosted `/evidence-lab.html` retains the original verifier, fixtures, revisions and example RSS export. Its basic Flite audio is separate from the product's Kokoro narration. The assembled downloadable WAV is not a publicly hosted subscription feed. See [narration provenance](NARRATION.md).
+Node tests cover deterministic selection, source exclusions, empty matches, PCM encoding, malformed evidence, duplicate claims, corrupted fixtures and semantic boundaries. Chromium acceptance covers desktop/mobile playback and chapter seeking, preference changes, WAV export, audio tampering, source-safe rendering and Unicode offsets. Additional browser-engine/device coverage and a versioned fixture schema would be useful before accepting arbitrary imported content.

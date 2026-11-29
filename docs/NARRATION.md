@@ -2,7 +2,7 @@
 
 The Personal Podcast Showcase uses eight prerecorded segments: an introduction, six fictional editorial stories, and a closing. The browser filters and orders stories, verifies their MP3 hashes, decodes them at 24 kHz, and joins actual samples into a mono PCM WAV. There is no hosted inference, custom voice clone, visitor-triggered paid call, or live news feed.
 
-Rendered offline on 2026-11-29 with **Kokoro v1.0**, stock voice **af_heart**, English, speed 1.02. The previous Flite fixtures remain only in the separate evidence lab. This is an engineering showcase, not a claim of broadcast narration quality or a human narrator.
+Rendered offline on 2026-11-29 with **Kokoro v1.0**, stock voice **af_heart**, English, speed 1.02. The previous Flite samples were removed with the separate evidence page. This is an engineering showcase, not a claim of broadcast narration quality or a human narrator.
 
 ## Provenance and license references
 
