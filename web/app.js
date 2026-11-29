@@ -1,56 +1,6 @@
-const revisionKeys = [
-  "title",
-  "url",
-  "published_at",
-  "body",
-  "coverage",
-  "locator_kind",
-  "transcript_url",
-  "enclosure_url",
-  "authors",
-];
-
-export async function verifyEvidence(claim) {
-  const source = claim.source;
-  const canonical = Object.fromEntries(
-    [...revisionKeys].sort().map((key) => [key, source[key]]),
-  );
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(JSON.stringify(canonical)),
-  );
-  const hash = Array.from(new Uint8Array(digest), (byte) =>
-    byte.toString(16).padStart(2, "0"),
-  ).join("");
-  const points = Array.from(source.body);
-  const anchorValid =
-    typeof claim.evidence_anchor === "string" &&
-    claim.evidence_anchor.length > 0 &&
-    Number.isSafeInteger(claim.evidence_offset) &&
-    claim.evidence_offset >= 0 &&
-    points
-      .slice(
-        claim.evidence_offset,
-        claim.evidence_offset + Array.from(claim.evidence_anchor).length,
-      )
-      .join("") === claim.evidence_anchor;
-  const identityValid =
-    claim.source_revision_id === source.id && claim.item_id === source.item_id;
-  const hashValid = hash === source.content_hash;
-  return {
-    valid: anchorValid && identityValid && hashValid,
-    anchorValid,
-    identityValid,
-    hashValid,
-    reason: !identityValid
-      ? "Held: this claim points to a different source revision."
-      : !hashValid
-        ? "Held: the source snapshot does not match its recorded hash."
-        : !anchorValid
-          ? "Held: this quotation does not match the source at its recorded offset."
-          : "Source hash and exact quotation checked. Interpretation remains unreviewed.",
-  };
-}
+import { verifyEvidence } from "./evidence.js";
+export { verifyEvidence } from "./evidence.js";
+import { evaluateProfile } from "./evaluation.js";
 
 const $ = (selector) => document.querySelector(selector);
 function node(tag, text, className) {
@@ -240,24 +190,31 @@ function renderProfile(next) {
     card.append(button);
     revisions.append(card);
   }
-  $("#evaluation-count").textContent =
-    `${profile.evaluation.filter((row) => row.passed).length} / ${profile.evaluation.length} EXPECTED OUTCOMES`;
-  const evaluation = $("#evaluation-rows");
-  evaluation.replaceChildren();
-  for (const check of profile.evaluation) {
-    const row = node("div", undefined, "evaluation-row");
-    row.append(
-      node("strong", check.name),
-      node("span", check.actual),
-      node("p", check.detail),
-    );
-    evaluation.append(row);
-  }
+  void renderEvaluation(profile);
   void inspect(
     profile.claims.find(
       (claim) => claim.id === profile.chapters[0].claim_ids[0],
     ),
   );
+}
+
+async function renderEvaluation(requested) {
+  $("#evaluation-count").textContent = "RUNNING FIXTURE CHECKS…";
+  const rows = await evaluateProfile(requested);
+  if (requested !== profile) return;
+  $("#evaluation-count").textContent =
+    `${rows.filter((row) => row.passed).length} / ${rows.length} FIXTURE CHECKS`;
+  const evaluation = $("#evaluation-rows");
+  evaluation.replaceChildren();
+  for (const check of rows) {
+    const row = node("div", undefined, "evaluation-row");
+    row.append(
+      node("strong", check.name),
+      node("span", check.passed ? "PASS" : "FAIL"),
+      node("p", check.detail),
+    );
+    evaluation.append(row);
+  }
 }
 
 function downloadFeed() {

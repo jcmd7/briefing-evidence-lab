@@ -150,64 +150,6 @@
       "audio_seconds": 40.428,
       "audio_sha256": "881bbac53b1dd1c510117b0418a21b8a2365ab3486d9b2ee658c418240814bf9",
       "audio_size_bytes": 485612,
-      "evaluation": [
-        {
-          "name": "Invented quotation",
-          "expected": "blocked",
-          "actual": "blocked",
-          "passed": true,
-          "detail": "Evidence anchor must occur verbatim in stored source content"
-        },
-        {
-          "name": "Changed text with an old revision ID",
-          "expected": "blocked",
-          "actual": "blocked",
-          "passed": true,
-          "detail": "Source revision does not match the supplied source snapshot"
-        },
-        {
-          "name": "Unknown claim ID in narration",
-          "expected": "blocked",
-          "actual": "blocked",
-          "passed": true,
-          "detail": "Segment #0 references non-source claims"
-        },
-        {
-          "name": "Obsolete number against corrected evidence",
-          "expected": "blocked",
-          "actual": "blocked",
-          "passed": true,
-          "detail": "Deterministic number tracing; semantic support still needs review."
-        },
-        {
-          "name": "Current number against corrected evidence",
-          "expected": "accepted",
-          "actual": "accepted",
-          "passed": true,
-          "detail": "Deterministic number tracing; semantic support still needs review."
-        },
-        {
-          "name": "Old evidence survives the correction",
-          "expected": "retained",
-          "actual": "retained",
-          "passed": true,
-          "detail": "The historical claim still resolves to its original full source snapshot."
-        },
-        {
-          "name": "Current extraction excludes obsolete evidence",
-          "expected": "isolated",
-          "actual": "isolated",
-          "passed": true,
-          "detail": "Historical claims remain available without entering the current briefing as current evidence."
-        },
-        {
-          "name": "A mentioned name is not the speaker",
-          "expected": "unknown",
-          "actual": "unknown",
-          "passed": true,
-          "detail": "Names alone do not establish attribution."
-        }
-      ],
       "historical_episode_id": 1,
       "historical_claim_ids": [
         1,
@@ -369,64 +311,6 @@
       "audio_seconds": 41.292,
       "audio_sha256": "35124cf4045818f4d04aa786dfd504fe011606b4d69115093e7800778ce84b97",
       "audio_size_bytes": 495980,
-      "evaluation": [
-        {
-          "name": "Invented quotation",
-          "expected": "blocked",
-          "actual": "blocked",
-          "passed": true,
-          "detail": "Evidence anchor must occur verbatim in stored source content"
-        },
-        {
-          "name": "Changed text with an old revision ID",
-          "expected": "blocked",
-          "actual": "blocked",
-          "passed": true,
-          "detail": "Source revision does not match the supplied source snapshot"
-        },
-        {
-          "name": "Unknown claim ID in narration",
-          "expected": "blocked",
-          "actual": "blocked",
-          "passed": true,
-          "detail": "Segment #0 references non-source claims"
-        },
-        {
-          "name": "Obsolete number against corrected evidence",
-          "expected": "blocked",
-          "actual": "blocked",
-          "passed": true,
-          "detail": "Deterministic number tracing; semantic support still needs review."
-        },
-        {
-          "name": "Current number against corrected evidence",
-          "expected": "accepted",
-          "actual": "accepted",
-          "passed": true,
-          "detail": "Deterministic number tracing; semantic support still needs review."
-        },
-        {
-          "name": "Old evidence survives the correction",
-          "expected": "retained",
-          "actual": "retained",
-          "passed": true,
-          "detail": "The historical claim still resolves to its original full source snapshot."
-        },
-        {
-          "name": "Current extraction excludes obsolete evidence",
-          "expected": "isolated",
-          "actual": "isolated",
-          "passed": true,
-          "detail": "Historical claims remain available without entering the current briefing as current evidence."
-        },
-        {
-          "name": "A mentioned name is not the speaker",
-          "expected": "unknown",
-          "actual": "unknown",
-          "passed": true,
-          "detail": "Names alone do not establish attribution."
-        }
-      ],
       "historical_episode_id": 1,
       "historical_claim_ids": [
         2,

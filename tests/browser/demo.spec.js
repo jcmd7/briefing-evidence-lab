@@ -62,7 +62,7 @@ test("profiles, real audio, evidence checks, revisions and RSS work without exte
     "true",
   );
   await expect(page.locator("#evaluation-count")).toHaveText(
-    "8 / 8 EXPECTED OUTCOMES",
+    "8 / 8 FIXTURE CHECKS",
   );
   await page.locator("#audio").evaluate((audio) => audio.play());
   await expect
