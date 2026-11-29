@@ -3,7 +3,7 @@
   "fixture_date": "2026-11-21",
   "mode": "deterministic_offline",
   "model_calls": 0,
-  "tts": "Local system voice; generated at build time",
+  "tts": "Local Flite slt synthetic voice; rendered offline from authored fictional chapter text",
   "data_notice": "All publishers, events and results in this demo are fictional.",
   "profiles": [
     {
@@ -17,7 +17,7 @@
       "chapters": [
         {
           "heading": "Northstar queue pilot: measured throughput",
-          "narration": "Personal Signal. This demonstration uses fictional sources and a local synthetic voice. From Northstar Release Notes: Northstar queue pilot: measured throughput. The accessible source states: The fictional Northstar pilot processed 90 documents in its corrected measured trial. These statements are source-attributed and have not been independently verified.",
+          "narration": "Briefing Evidence Lab. This demonstration uses fictional sources and a local synthetic voice. From Northstar Release Notes: Northstar queue pilot: measured throughput. The accessible source states: The fictional Northstar pilot processed 90 documents in its corrected measured trial. These statements are source-attributed and have not been independently verified.",
           "start_seconds": 0.0,
           "claim_ids": [
             4
@@ -26,7 +26,7 @@
         {
           "heading": "Fieldnote retrieval experiment: a bounded result",
           "narration": "From Fieldnote Research: Fieldnote retrieval experiment: a bounded result. Only an excerpt was accessible. The accessible source states: The fictional Fieldnote experiment found matching source passages for 18 of 20 annotated questions. These statements are source-attributed and have not been independently verified.",
-          "start_seconds": 21.98,
+          "start_seconds": 21.555,
           "claim_ids": [
             2
           ]
@@ -147,9 +147,9 @@
         }
       ],
       "audio": "audio/engineering.mp3",
-      "audio_seconds": 46.3,
-      "audio_sha256": "7a1cc9aef647198f8e5a54e27db0403c35367bb284f277f21f8361b547c66bb9",
-      "audio_size_bytes": 555511,
+      "audio_seconds": 40.428,
+      "audio_sha256": "881bbac53b1dd1c510117b0418a21b8a2365ab3486d9b2ee658c418240814bf9",
+      "audio_size_bytes": 485612,
       "evaluation": [
         {
           "name": "Invented quotation",
@@ -236,7 +236,7 @@
       "chapters": [
         {
           "heading": "Bridge rollout: review before external action",
-          "narration": "Personal Signal. This demonstration uses fictional sources and a local synthetic voice. From Bridge Operations Journal: Bridge rollout: review before external action. The accessible source states: The fictional Bridge team required human approval before its pilot could write to an external system. These statements are source-attributed and have not been independently verified.",
+          "narration": "Briefing Evidence Lab. This demonstration uses fictional sources and a local synthetic voice. From Bridge Operations Journal: Bridge rollout: review before external action. The accessible source states: The fictional Bridge team required human approval before its pilot could write to an external system. These statements are source-attributed and have not been independently verified.",
           "start_seconds": 0.0,
           "claim_ids": [
             2
@@ -245,7 +245,7 @@
         {
           "heading": "Fieldnote retrieval experiment: a bounded result",
           "narration": "From Fieldnote Research: Fieldnote retrieval experiment: a bounded result. Only an excerpt was accessible. The accessible source states: The fictional Fieldnote experiment found matching source passages for 18 of 20 annotated questions. These statements are source-attributed and have not been independently verified.",
-          "start_seconds": 22.81,
+          "start_seconds": 22.405,
           "claim_ids": [
             3
           ]
@@ -366,9 +366,9 @@
         }
       ],
       "audio": "audio/solutions.mp3",
-      "audio_seconds": 47.1,
-      "audio_sha256": "3f49c73b46fce85b9650fcc6ee289dd0f74fa16c5fcec6de95c96ba4d7d2b709",
-      "audio_size_bytes": 565542,
+      "audio_seconds": 41.292,
+      "audio_sha256": "35124cf4045818f4d04aa786dfd504fe011606b4d69115093e7800778ce84b97",
+      "audio_size_bytes": 495980,
       "evaluation": [
         {
           "name": "Invented quotation",

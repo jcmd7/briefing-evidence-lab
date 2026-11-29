@@ -1,4 +1,4 @@
-# Security review — Personal Signal viewer
+# Security review — Briefing Evidence Lab viewer
 
 Reviewed on 2026-11-29. Application baseline: `a72173ad89ae75abd0a930871c800c7e75b42959`. Documentation, copy corrections and the reproducible CI scanner were added after the baseline review; the final committed files/history are scanned again before release.
 

@@ -1,6 +1,7 @@
-# Personal Signal · Evidence Viewer
+# Briefing Evidence Lab
 
-**[Try the live demo](https://personal-signal-demo.vercel.app/)** · [Engineering notes](docs/ENGINEERING.md) · [Security review](docs/SECURITY-REVIEW.md)
+[![Checks](https://github.com/jcmd7/briefing-evidence-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jcmd7/briefing-evidence-lab/actions/workflows/ci.yml)
+**[Try the live demo](https://briefing-evidence-lab.vercel.app/)** · [Engineering notes](docs/ENGINEERING.md) · [Security review](docs/SECURITY-REVIEW.md)
 
 An interactive evidence viewer for fictional audio briefings. Listen to a short briefing, follow a claim to its exact quotation, and compare the original source with a later correction. The public app runs fresh structural checks in your browser; audio and example artifacts are generated offline.
 

@@ -275,10 +275,10 @@ function downloadFeed() {
     );
   const url = new URL(profile.audio, location.href).href;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Personal Signal — fictional demo</title>
+<rss version="2.0"><channel><title>Briefing Evidence Lab — fictional demo</title>
 <link>${escape(location.href.split("#")[0])}</link><description>Public synthetic fixture briefing. Generated offline; not a private feed or real reporting.</description>
 <language>en</language><item><title>${escape(profile.label)}</title>
-<guid isPermaLink="false">personal-signal-demo:${profile.id}:${profile.audio_sha256}</guid>
+<guid isPermaLink="false">briefing-evidence-lab:${profile.id}:${profile.audio_sha256}</guid>
 <description>${escape(profile.chapters.map((row) => row.narration).join("\n\n"))}</description>
 <enclosure url="${escape(url)}" length="${profile.audio_size_bytes}" type="audio/mpeg"/>
 </item></channel></rss>`;
@@ -287,7 +287,7 @@ function downloadFeed() {
   );
   const link = document.createElement("a");
   link.href = objectUrl;
-  link.download = `personal-signal-${profile.id}.xml`;
+  link.download = `briefing-evidence-lab-${profile.id}.xml`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
 }
