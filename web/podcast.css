@@ -11,13 +11,13 @@ body {
   background: var(--paper);
 }
 .intro {
-  padding: 70px 0 40px;
+  padding: 30px 0 24px;
 }
 .intro h1 {
-  font-size: clamp(3.4rem, 7vw, 6rem);
+  font-size: clamp(2rem, 4vw, 3.3rem);
   letter-spacing: -0.065em;
-  line-height: 0.98;
-  margin: 20px 0;
+  line-height: 1.05;
+  margin: 14px 0;
 }
 .lede {
   font-size: 1.15rem;
@@ -29,7 +29,7 @@ body {
   display: flex;
   gap: 8px;
   align-items: center;
-  margin-top: 25px;
+  margin-top: 16px;
 }
 .dot {
   background: #5d9250;
@@ -46,11 +46,11 @@ body {
   border: 1px solid var(--line);
   border-radius: 20px;
   background: #fff;
-  padding: 30px;
+  padding: 24px;
 }
 .preferences h2 {
   font-size: 1.6rem;
-  margin: 24px 0;
+  margin: 18px 0;
 }
 .section-label {
   display: flex;
@@ -64,7 +64,7 @@ body {
 fieldset {
   padding: 0;
   border: 0;
-  margin: 25px 0;
+  margin: 16px 0;
 }
 legend,
 .field {
@@ -126,7 +126,7 @@ legend small {
 }
 .source-choices {
   display: grid;
-  gap: 13px;
+  gap: 9px;
   margin-top: 16px;
 }
 .source-choice {
@@ -157,7 +157,8 @@ legend small {
   font-weight: 600;
   margin-top: 20px;
 }
-.primary:disabled {
+.primary:disabled,
+.primary[aria-disabled="true"] {
   opacity: 0.5;
   cursor: wait;
 }
@@ -170,7 +171,7 @@ legend small {
   margin: 25px 0;
   background: #d9e6cb;
   border-radius: 12px;
-  aspect-ratio: 2.15;
+  height: 160px;
   position: relative;
   overflow: hidden;
   padding: 28px;
@@ -193,7 +194,7 @@ legend small {
   height: 350px;
 }
 .rings b {
-  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
   line-height: 0.93;
   letter-spacing: -0.04em;
   position: relative;
@@ -333,7 +334,7 @@ legend small {
     grid-template-columns: 1fr;
   }
   .intro {
-    padding-top: 40px;
+    padding-top: 24px;
   }
   .card {
     padding: 22px;
@@ -345,9 +346,16 @@ legend small {
     font-size: 0.56rem;
   }
   .cover {
-    aspect-ratio: 1.9;
+    height: 112px;
+    padding: 18px;
   }
   .intro h1 {
-    font-size: 3.8rem;
+    font-size: 2.3rem;
   }
+}
+
+.episode audio:focus-visible {
+  outline: 3px solid #6388db;
+  outline-offset: 5px;
+  border-radius: 28px;
 }
