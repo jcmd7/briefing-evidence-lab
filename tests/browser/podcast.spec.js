@@ -109,3 +109,30 @@ test("tampered audio is refused before a new playable episode is installed", asy
   );
   await expect(page.locator("#download")).toBeHidden();
 });
+
+test("catalog loading disables assembly; keyboard assembly reveals and focuses the ready player", async ({
+  page,
+}) => {
+  let release;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/data/podcast.json", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#assemble")).toBeDisabled();
+  await expect(page.locator("#brief-status")).toContainText("Loading stories");
+  release();
+  await expect(page.locator("#assemble")).toBeEnabled();
+  await page.locator("#assemble").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#assembly-status")).toHaveText("Ready to listen.");
+  await expect(page.locator("#player")).toBeFocused();
+  await expect(page.locator("#player")).toBeInViewport();
+  await expect(page.locator("#preferences")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  );
+});

@@ -37,7 +37,8 @@ function preview() {
   $("selection-preview").textContent = stories.length
     ? `${stories.length} stories selected · about ${time(stories.reduce((total, story) => total + story.seconds, catalog.intro.seconds + catalog.outro.seconds))}`
     : "Choose at least one interest and a source with a matching story.";
-  $("assemble").disabled = busy || !stories.length;
+  $("assemble").disabled = !stories.length;
+  $("assemble").setAttribute("aria-disabled", String(busy || !stories.length));
   if (!busy && currentKey && currentKey !== JSON.stringify(prefs))
     $("assembly-status").textContent =
       "Preferences changed. Assemble again to update your episode.";
@@ -48,7 +49,11 @@ async function assemble(event) {
   const prefs = preferences(),
     selected = selectStories(catalog, prefs);
   if (!selected.length) return;
+  const initiatingElement = document.activeElement;
   busy = true;
+  form.setAttribute("aria-busy", "true");
+  $("assemble-label").textContent = "Assembling…";
+  $("brief-status").textContent = "Preparing your episode…";
   preview();
   $("assembly-status").textContent = "Assembling your episode…";
   let context;
@@ -149,12 +154,28 @@ async function assemble(event) {
     }
     currentKey = JSON.stringify(prefs);
     $("assembly-status").textContent = "Ready to listen.";
+    $("brief-status").textContent = "Your episode is ready.";
+    if (
+      document.activeElement === initiatingElement ||
+      document.activeElement === document.body
+    ) {
+      player.focus({ preventScroll: true });
+      player.scrollIntoView({
+        block: "center",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
   } catch (error) {
+    $("brief-status").textContent = "Could not assemble. Please try again.";
     $("assembly-status").textContent =
       `Could not assemble: ${error.message} Your previous episode is still available.`;
   } finally {
     if (context) await context.close();
     busy = false;
+    form.setAttribute("aria-busy", "false");
+    $("assemble-label").textContent = "Assemble my episode";
     preview();
   }
 }
@@ -180,11 +201,15 @@ async function start() {
       label.append(input, text);
       $("source-choices").append(label);
     }
+    $("brief-status").textContent =
+      "Choose your mix, then assemble your episode.";
     preview();
   } catch {
     $("assembly-status").textContent =
       "The story catalog could not be loaded. Reload to try again.";
     $("assemble").disabled = true;
+    $("brief-status").textContent =
+      "Stories could not load. Reload to try again.";
   }
 }
 start();

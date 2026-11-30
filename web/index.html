@@ -21,7 +21,7 @@
     <main>
       <section class="intro">
         <p class="eyebrow">A PERSONAL PODCAST SHOWCASE BY JD LEVINE</p>
-        <h1>Your interests.<br />Your next listen.</h1>
+        <h1>Your interests. Your next listen.</h1>
         <p class="lede">
           Turn a few interests into a focused audio briefing.<br />Choose what
           matters, assemble an episode, and press play.
@@ -87,10 +87,17 @@
             <div id="source-choices" class="source-choices"></div>
           </fieldset>
           <p id="selection-preview" class="muted"></p>
-          <button class="primary" id="assemble" type="submit">
-            Assemble my episode <span>→</span>
+          <button
+            class="primary"
+            id="assemble"
+            type="submit"
+            disabled
+            aria-describedby="brief-status"
+          >
+            <span id="assemble-label">Assemble my episode</span
+            ><span aria-hidden="true">→</span>
           </button>
-          <p class="hint">Choose your mix, then assemble your episode.</p>
+          <p id="brief-status" class="hint">Loading stories…</p>
         </form>
         <section class="episode card" aria-label="Your episode">
           <div class="section-label">
@@ -119,6 +126,7 @@
             controls
             preload="metadata"
             aria-label="Personal podcast episode"
+            tabindex="0"
           ></audio>
           <p id="assembly-status" role="status">
             Choose a brief and assemble your first episode.
@@ -164,7 +172,7 @@
       </section>
     </main>
     <footer>
-      <span>Built by JD Levine · with Codex assistance</span
+      <span>Built by JD Levine</span
       ><a href="https://github.com/jcmd7/briefing-evidence-lab#readme"
         >Project notes →</a
       >

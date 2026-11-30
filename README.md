@@ -10,7 +10,7 @@ Choose interests and sources, assemble a personalized audio episode, and listen 
 ## Try it in a minute
 
 1. Choose **Applied AI**, **Engineering** or **Operations**, and select your sources.
-2. Select **Assemble my episode**, then press play or jump to a chapter.
+2. Select **Assemble my episode**. The ready player comes into view; press play or jump to a chapter.
 3. Change **Lead with** and choose **Standard**; assemble again to compare the actual chapters.
 4. Read the transcript, inspect sources, or download the assembled WAV.
 
